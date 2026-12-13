@@ -1,0 +1,316 @@
+<UserControl x:Class="Brosshair.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Brosshair.App.Controls"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,30,36,36" MaxWidth="1020" HorizontalAlignment="Left">
+            <TextBlock Text="Genel Ayarlar" Style="{DynamicResource PageTitleStyle}" />
+            <TextBlock Text="Başlangıç, katman davranışı, genel kısayollar ve verilerin — hepsi tek yerde."
+                       Style="{DynamicResource PageSubtitleStyle}" MaxWidth="660" HorizontalAlignment="Left" />
+
+            <TabControl Style="{DynamicResource FluentTabControlStyle}" Margin="0,20,0,0">
+
+                <TabItem Header="Genel">
+                    <StackPanel>
+                        <!-- Startup -->
+                        <Border Style="{DynamicResource CardStyle}" Padding="22">
+                            <StackPanel>
+                                <TextBlock Text="Başlangıç ve pencere" Style="{DynamicResource SectionTitleStyle}" />
+                                <Grid Margin="0,14,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Windows ile birlikte Brosshair'i başlat" Style="{DynamicResource RowTitleStyle}" />
+                                        <TextBlock Text="Kullanıcıya özel bir başlangıç girdisi ekler. Yönetici hakları gerekmez." Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}" IsChecked="{Binding StartWithWindows}" VerticalAlignment="Center" />
+                                </Grid>
+                                <Border Style="{DynamicResource DividerStyle}" Margin="0,4,0,10" />
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Sistem tepsisine küçültülmüş başlat" Style="{DynamicResource RowTitleStyle}" />
+                                        <TextBlock Text="Katman hemen hazır olur; ana pencere gizli kalır." Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}" IsChecked="{Binding StartMinimized}" VerticalAlignment="Center" />
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Sistem tepsisine küçült" Style="{DynamicResource RowTitleStyle}" />
+                                        <TextBlock Text="Pencereyi küçültmek, görev çubuğu yerine onu gizler." Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}" IsChecked="{Binding MinimizeToTray}" VerticalAlignment="Center" />
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Kapatınca tepsiye küçült" Style="{DynamicResource RowTitleStyle}" />
+                                        <TextBlock Text="Pencereyi kapatmak katmanı çalışır durumda tutar. Çıkmak için tepsi menüsündeki Çıkış'ı kullan." Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}" IsChecked="{Binding CloseToTray}" VerticalAlignment="Center" />
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Tepsi simgesini göster" Style="{DynamicResource RowTitleStyle}" />
+                                        <TextBlock Text="Devre dışıysa ana pencere her zaman erişilebilir tutulur." Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}" IsChecked="{Binding ShowTrayIcon}" VerticalAlignment="Center" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Reset -->
+                        <Border Style="{DynamicResource CardStyle}" Padding="22" Margin="0,16,0,0">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="Varsayılanlara dön" Style="{DynamicResource SectionTitleStyle}" />
+                                    <TextBlock Text="Görünüm, katman, başlangıç ve kısayol ayarlarını sıfırlar. Özel hazır ayarlar, favoriler ve yedekler korunur."
+                                               Style="{DynamicResource CaptionStyle}" Margin="0,4,0,0" MaxWidth="620" HorizontalAlignment="Left" />
+                                </StackPanel>
+                                <Button Content="Varsayılanlara dön" Style="{DynamicResource DangerButtonStyle}" HorizontalAlignment="Right"
+                                        VerticalAlignment="Center" Command="{Binding RestoreDefaultsCommand}" Margin="220,0,0,0" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="Katman">
+                    <!-- Overlay -->
+                    <Border Style="{DynamicResource CardStyle}" Padding="22">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="Katman" Style="{DynamicResource SectionTitleStyle}" />
+                                    <TextBlock Text="{Binding OverlayStatusText}" Style="{DynamicResource CaptionStyle}" Margin="0,4,0,0" />
+                                </StackPanel>
+                                <CheckBox Style="{DynamicResource ToggleSwitchStyle}" IsChecked="{Binding OverlayEnabled}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                            <TextBlock Text="Katman şeffaftır, tıklamaları geçirir ve odağı asla çalmaz. Pencereli ve çerçevesiz tam ekran oyunlarda çalışır. Özel tam ekran modu masaüstü birleştiricisini atladığı için nişangah orada görünmeyebilir — gerekirse oyunu çerçevesiz pencereli moda al. Brosshair oyunlara asla enjeksiyon yapmaz ve hile korumalarını atlatmaya çalışmaz."
+                                       Style="{DynamicResource CaptionStyle}" Margin="0,10,0,0" MaxWidth="760" HorizontalAlignment="Left" />
+
+                            <Grid Margin="0,16,0,8">
+                                <TextBlock Text="Monitör" Style="{DynamicResource RowTitleStyle}" FontWeight="SemiBold" />
+                                <Button Content="Yenile" Style="{DynamicResource SubtleButtonStyle}" HorizontalAlignment="Right"
+                                        Command="{Binding RefreshMonitorsCommand}" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Monitors}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{DynamicResource CardButtonStyle}" Padding="12" Margin="0,0,0,7" Height="54"
+                                                Command="{Binding DataContext.SelectMonitorCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Title}" Style="{DynamicResource CardTitleStyle}" FontSize="12.5" />
+                                                    <TextBlock Text="{Binding Detail}" Style="{DynamicResource CaptionStyle}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                           Foreground="{DynamicResource AccentBrush}" FontSize="14" VerticalAlignment="Center"
+                                                           Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}" />
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Border Style="{DynamicResource DividerStyle}" Margin="0,14,0,12" />
+                            <TextBlock Text="İnce konum (katman penceresini kaydırır)" Style="{DynamicResource RowTitleStyle}" />
+                            <Grid Margin="0,8,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="58" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="X" Style="{DynamicResource RowTitleStyle}" />
+                                <Slider Grid.Column="1" Style="{DynamicResource ModernSliderStyle}" Minimum="-500" Maximum="500"
+                                        Value="{Binding OverlayOffsetX, Mode=TwoWay}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding OverlayOffsetX, StringFormat={}{0:0} px}" Style="{DynamicResource ValueStyle}" VerticalAlignment="Center" />
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="58" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Y" Style="{DynamicResource RowTitleStyle}" />
+                                <Slider Grid.Column="1" Style="{DynamicResource ModernSliderStyle}" Minimum="-500" Maximum="500"
+                                        Value="{Binding OverlayOffsetY, Mode=TwoWay}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding OverlayOffsetY, StringFormat={}{0:0} px}" Style="{DynamicResource ValueStyle}" VerticalAlignment="Center" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+
+                <TabItem Header="Kısayollar">
+                    <!-- Shortcuts -->
+                    <Border Style="{DynamicResource CardStyle}" Padding="22">
+                        <StackPanel>
+                            <TextBlock Text="Genel kısayollar" Style="{DynamicResource SectionTitleStyle}" />
+                            <TextBlock Text="Bir kısayola tıkla ve yeni tuş kombinasyonuna bas. Harfler ve rakamlar Ctrl, Alt, Shift veya Win gerektirir; işlev tuşları tek başına kullanılabilir. Escape iptal eder, Delete temizler."
+                                       Style="{DynamicResource CaptionStyle}" Margin="0,4,0,12" MaxWidth="720" HorizontalAlignment="Left" />
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="220" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Katmanı aç / kapat" Style="{DynamicResource RowTitleStyle}" />
+                                    <TextBlock Text="Katmanı açar veya kapatır." Style="{DynamicResource CaptionStyle}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <controls:HotkeyBox Grid.Column="1" Hotkey="{Binding ToggleHotkey, Mode=TwoWay}" />
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="220" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Katmanı göster / gizle" Style="{DynamicResource RowTitleStyle}" />
+                                    <TextBlock Text="Ayarı değiştirmeden nişangahı geçici olarak gizler." Style="{DynamicResource CaptionStyle}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <controls:HotkeyBox Grid.Column="1" Hotkey="{Binding HideHotkey, Mode=TwoWay}" />
+                            </Grid>
+                            <TextBlock Text="{Binding HotkeyStatus}" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HotkeyStatusIsError}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+
+                <TabItem Header="Bağlantı">
+                    <!-- Discord Rich Presence -->
+                    <Border Style="{DynamicResource CardStyle}" Padding="22">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="Discord" Style="{DynamicResource SectionTitleStyle}" />
+                                    <TextBlock Text="Etkin nişangah adını ve katman durumunu Discord profilinde göster."
+                                               Style="{DynamicResource CaptionStyle}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,16,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Discord Rich Presence" Style="{DynamicResource RowTitleStyle}" FontWeight="SemiBold" />
+                                    <TextBlock Text="Kapatıldığında Discord'daki etkinlik hemen kaldırılır ve bağlantı kapanır."
+                                               Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{DynamicResource ToggleSwitchStyle}"
+                                          IsChecked="{Binding DiscordRpcEnabled, Mode=TwoWay}"
+                                          VerticalAlignment="Center"
+                                          AutomationProperties.Name="Discord Rich Presence" />
+                            </Grid>
+
+                            <Border Style="{DynamicResource DividerStyle}" Margin="0,14,0,12" />
+
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" VerticalAlignment="Center">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{DynamicResource TextTertiaryBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DiscordConnected}" Value="True">
+                                                    <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="{Binding DiscordStatusText}" Style="{DynamicResource CaptionStyle}" Margin="7,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <TextBlock Text="Yalnızca nişangah adı ve katman durumu paylaşılır; oyun verisi asla paylaşılmaz."
+                                       Style="{DynamicResource CaptionStyle}" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+
+                <TabItem Header="Veri">
+                    <StackPanel>
+                        <!-- Data -->
+                        <Border Style="{DynamicResource CardStyle}" Padding="22">
+                            <StackPanel>
+                                <TextBlock Text="Veri yönetimi" Style="{DynamicResource SectionTitleStyle}" />
+                                <TextBlock Text="Ayarlar ve özel hazır ayarlar, roaming AppData klasöründe JSON olarak saklanır. Her üzerine yazma bir yedek bırakır; bozuk dosyalar silinmek yerine karantinaya alınır."
+                                           Style="{DynamicResource CaptionStyle}" Margin="0,4,0,12" MaxWidth="720" HorizontalAlignment="Left" />
+                                <WrapPanel>
+                                    <Button Content="Şimdi yedekle" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding BackupNowCommand}" Margin="0,0,8,8" />
+                                    <Button Content="Hazır ayarları içe aktar" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding ImportPresetsCommand}" Margin="0,0,8,8" />
+                                    <Button Content="Hazır ayarları dışa aktar" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding ExportPresetsCommand}" Margin="0,0,8,8" />
+                                    <Button Content="Veri klasörünü aç" Style="{DynamicResource SubtleButtonStyle}" Command="{Binding OpenDataFolderCommand}" Margin="0,0,8,8" />
+                                </WrapPanel>
+                                <TextBlock Text="{Binding DataPath}" Style="{DynamicResource CaptionStyle}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding StatusMessage}" Style="{DynamicResource CaptionStyle}" Margin="0,8,0,0"
+                                           Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap"
+                                           Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibility}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Diagnostics -->
+                        <Border Style="{DynamicResource CardStyle}" Padding="22" Margin="0,16,0,0">
+                            <StackPanel>
+                                <Grid>
+                                    <StackPanel>
+                                        <TextBlock Text="Tanılama" Style="{DynamicResource SectionTitleStyle}" />
+                                        <TextBlock Text="{Binding VersionText}" Style="{DynamicResource CaptionStyle}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding OsText}" Style="{DynamicResource CaptionStyle}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                        <Button Content="Günlüğü yenile" Style="{DynamicResource SubtleButtonStyle}" Command="{Binding RefreshLogCommand}" />
+                                        <Button Content="Tanılamayı kopyala" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding CopyDiagnosticsCommand}" Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                                <Border Background="{DynamicResource PreviewBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1" CornerRadius="6" Margin="0,14,0,0" Padding="10">
+                                    <ScrollViewer Height="170" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <TextBlock Text="{Binding LogTail}" FontFamily="Cascadia Mono, Consolas" FontSize="10.5"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="NoWrap" />
+                                    </ScrollViewer>
+                                </Border>
+                                <Grid Margin="0,10,0,0">
+                                    <TextBlock Text="{Binding LogsPath}" Style="{DynamicResource CaptionStyle}" TextTrimming="CharacterEllipsis" />
+                                    <Button Content="Günlükleri aç" Style="{DynamicResource SubtleButtonStyle}" HorizontalAlignment="Right"
+                                            Command="{Binding OpenLogsFolderCommand}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

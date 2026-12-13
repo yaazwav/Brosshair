@@ -1,0 +1,57 @@
+# Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+artifacts/
+publish/
+*.pdb
+*.nupkg
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Test / coverage output
+TestResults/
+*.trx
+coverage/
+*.coverage
+*.coverreport.xml
+
+# NuGet
+*.nuget.props
+*.nuget.targets
+packages/
+
+# App runtime data (settings, presets, logs, backups live in %APPDATA%\Brosshair)
+settings.json
+presets.json
+*.log
+backups/
+
+# OS noise
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Installer / packaging output
+releases/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.cer
+*.pfx

@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Brosshair.App</RootNamespace>
+    <AssemblyName>Brosshair</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\brosshair.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Brosshair</Authors>
+    <Product>Brosshair</Product>
+    <Description>Brosshair — Windows için şık bir nişangah katmanı ve hazır ayar stüdyosu.</Description>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <PublishTrimmed>false</PublishTrimmed>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- WPF owns DPI awareness through app.manifest (PerMonitorV2); the WinForms tray analyzer advice does not apply. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms is only used for the tray icon. These implicit usings would otherwise
+         collide with WPF types such as Application, UserControl, Color and KeyEventArgs. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Brosshair.Core\Brosshair.Core.csproj" />
+    <ProjectReference Include="..\Brosshair.Infrastructure\Brosshair.Infrastructure.csproj" />
+    <ProjectReference Include="..\Brosshair.Overlay\Brosshair.Overlay.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\brosshair.ico" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,75 @@
+<UserControl x:Class="Brosshair.App.Views.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,30,36,36" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Hakkında" Style="{DynamicResource PageTitleStyle}" />
+            <TextBlock Text="{Binding Tagline}" Style="{DynamicResource PageSubtitleStyle}" MaxWidth="600" HorizontalAlignment="Left" />
+
+            <Border Style="{DynamicResource CardStyle}" Padding="26" Margin="0,22,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="pack://application:,,,/Assets/brosshair.ico" Width="72" Height="72" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                        <TextBlock Text="Brosshair" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding VersionText}" Style="{DynamicResource CaptionStyle}" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding RuntimeText}" Style="{DynamicResource CaptionStyle}" Margin="0,2,0,0" />
+                        <TextBlock Text="{Binding Privacy}" Style="{DynamicResource BodyStyle}" Margin="0,14,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <Button Content="Veri klasörünü aç" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding OpenDataFolderCommand}" />
+                            <Button Content="Günlükleri aç" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding OpenLogsFolderCommand}" Margin="8,0,0,0" />
+                            <Button Content="Sürümü kopyala" Style="{DynamicResource SubtleButtonStyle}" Command="{Binding CopyVersionCommand}" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{DynamicResource CardStyle}" Padding="22" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Windows için tasarlandı" Style="{DynamicResource SectionTitleStyle}" />
+                        <TextBlock Text="Fluent'ten ilham alan yüzeyler, yuvarlatılmış köşeler ve sistemin desteklediğinde gerçek Windows Mica arka planı. Açık ve koyu temalar aynı özenle ayarlanmış düzeni paylaşır."
+                                   Style="{DynamicResource BodyStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{DynamicResource CardStyle}" Padding="22" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Tek çizim motoru" Style="{DynamicResource SectionTitleStyle}" />
+                        <TextBlock Text="Düzenleyici önizlemesi ve tıklamaları geçiren katman, aynı geometriden çizilir. Ayarladığın şey, her DPI ve monitörde ekranda görünenin tam kendisidir."
+                                   Style="{DynamicResource BodyStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{DynamicResource CardStyle}" Padding="22" Margin="0,16,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE7BA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"
+                                   Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="Bilinen sınırlamalar" Style="{DynamicResource SectionTitleStyle}" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Limitations}" Style="{DynamicResource BodyStyle}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource CardStyle}" Padding="22" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Verilerin" Style="{DynamicResource SectionTitleStyle}" />
+                    <TextBlock Text="Ayarlar ve hazır ayarlar düz JSON'dur; incelemesi veya yedeklemesi kolaydır. Uygulama atomik yazar ve her kayıttan önce yedek tutar. İsteğe bağlı Discord Rich Presence yalnızca yerel Discord istemcisini kullanır; PC'nden başka hiçbir şey çıkmaz." Style="{DynamicResource BodyStyle}" Margin="0,6,0,12" />
+                    <TextBlock Text="{Binding DataFolder}" Style="{DynamicResource CaptionStyle}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Brosshair 1.0 · Windows 10 ve Windows 11 için tasarlandı ve geliştirildi."
+                       Style="{DynamicResource CaptionStyle}" Margin="2,20,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

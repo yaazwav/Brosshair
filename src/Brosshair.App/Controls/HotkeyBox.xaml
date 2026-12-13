@@ -1,0 +1,27 @@
+<UserControl x:Class="Brosshair.App.Controls.HotkeyBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True" IsTabStop="True" FocusVisualStyle="{x:Null}"
+             MouseLeftButtonDown="Root_MouseLeftButtonDown"
+             PreviewKeyDown="Root_PreviewKeyDown"
+             LostKeyboardFocus="Root_LostKeyboardFocus">
+    <Border x:Name="RootBorder" Height="32" Background="{DynamicResource ControlBackgroundBrush}"
+            BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10,0" Cursor="Hand"
+            SnapsToDevicePixels="True">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Grid>
+            <TextBlock x:Name="DisplayText" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"
+                       VerticalAlignment="Center" />
+            <TextBlock x:Name="HintText" Text="Değiştirmek için tıkla" FontSize="10.5" Foreground="{DynamicResource TextTertiaryBrush}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Brosshair.App/Brosshair.App.csproj" />
+    <Project Path="src/Brosshair.Core/Brosshair.Core.csproj" />
+    <Project Path="src/Brosshair.Infrastructure/Brosshair.Infrastructure.csproj" />
+    <Project Path="src/Brosshair.Overlay/Brosshair.Overlay.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Brosshair.App.Tests/Brosshair.App.Tests.csproj" />
+    <Project Path="tests/Brosshair.Core.Tests/Brosshair.Core.Tests.csproj" />
+  </Folder>
+</Solution>

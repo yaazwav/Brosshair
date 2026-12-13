@@ -1,0 +1,231 @@
+<UserControl x:Class="Brosshair.App.Views.LibraryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:overlay="clr-namespace:Brosshair.Overlay;assembly=Brosshair.Overlay"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="36,30,36,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Nişangah Kitaplığı" Style="{DynamicResource PageTitleStyle}" />
+                <TextBlock Text="Elle hazırlanmış hazır ayarlara göz at, uygulamadan önce önizle ve favorilerini yakında tut."
+                           Style="{DynamicResource PageSubtitleStyle}" MaxWidth="620" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,8,0,0">
+                <Button Content="Kodla içe aktar" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding ImportCodeCommand}" />
+                <Button Content="İçe aktar" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding ImportCommand}" Margin="8,0,0,0" />
+                <Button Content="Dışa aktar" Style="{DynamicResource SecondaryButtonStyle}" Command="{Binding ExportCommand}" Margin="8,0,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="36,10,36,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <ItemsControl ItemsSource="{Binding Categories}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{DynamicResource CategoryChipStyle}"
+                                    Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding Name}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                    <Border Background="{DynamicResource ControlHoverBrush}" CornerRadius="8" Padding="5,0"
+                                            Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Count}" FontSize="10" VerticalAlignment="Center" />
+                                    </Border>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                <Border Background="{DynamicResource ControlBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1" CornerRadius="7" Height="32" Width="260" Margin="0,0,12,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" Margin="10,0,6,0" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Style="{DynamicResource SearchTextBoxStyle}"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="Hazır ayar ara" IsHitTestVisible="False" FontSize="12.5"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" Margin="2,0,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SearchText}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Button Grid.Column="2" Content="&#xE711;" Style="{DynamicResource IconButtonStyle}" Width="26" Height="26"
+                                FontSize="9" Command="{Binding ClearSearchCommand}" Margin="0,0,3,0"
+                                Visibility="{Binding SearchText, Converter={StaticResource StringToVisibility}}" />
+                    </Grid>
+                </Border>
+                <TextBlock Text="{Binding ResultCountText}" Style="{DynamicResource CaptionStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="36,4,36,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="336" />
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,16,0">
+                <Grid>
+                    <ItemsControl ItemsSource="{Binding Presets}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Margin="0,0,12,12" Width="206" Height="126" Padding="12"
+                                        Command="{Binding DataContext.SelectPresetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource CardButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Border Background="{DynamicResource PreviewGridBrush}" CornerRadius="6" Margin="0,0,0,8">
+                                            <Grid>
+                                                <overlay:CrosshairView CrosshairStyle="{Binding PreviewStyle}" Margin="6" />
+                                                <TextBlock Text="&#xE735;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                           FontSize="11" Foreground="{DynamicResource AccentBrush}"
+                                                           HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,5,0"
+                                                           Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVisibility}}" />
+                                                <Border Background="{DynamicResource AccentBrush}" CornerRadius="7" Padding="5,1"
+                                                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5"
+                                                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}">
+                                                    <TextBlock Text="ETKİN" FontSize="8.5" FontWeight="Bold" Foreground="White" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <Grid Grid.Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" Style="{DynamicResource CardTitleStyle}" FontSize="12.5" />
+                                                <TextBlock Text="{Binding Category}" Style="{DynamicResource CaptionStyle}" FontSize="10.5" Margin="0,1,0,0" />
+                                            </StackPanel>
+                                            <Ellipse Grid.Column="1" Width="9" Height="9" Fill="{Binding ColorHex, Converter={StaticResource HexToBrush}}"
+                                                     VerticalAlignment="Center" Margin="6,0,2,0" />
+                                        </Grid>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Bu aramayla eşleşen nişangah yok. Başka bir kategori dene veya filtreyi temizle."
+                               Style="{DynamicResource BodyStyle}" Margin="0,24,0,0"
+                               Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </ScrollViewer>
+
+            <Border Grid.Column="1" Style="{DynamicResource CardStyle}" Padding="20">
+                <Grid>
+                    <ScrollViewer Style="{DynamicResource OverlayScrollViewerStyle}" Margin="0,0,-20,0" Padding="0,0,20,0"
+                                  VerticalScrollBarVisibility="Auto" Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <Border Background="{DynamicResource PreviewGridBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
+                                    BorderThickness="1" CornerRadius="8" Height="190">
+                                <overlay:CrosshairView CrosshairStyle="{Binding SelectedPreviewStyle}" Margin="18" />
+                            </Border>
+                            <TextBlock Text="{Binding SelectedHeader}" FontSize="20" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,16,0,0" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding SelectedBadges}" Style="{DynamicResource CaptionStyle}" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding SelectedDescription}" Style="{DynamicResource BodyStyle}" Margin="0,12,0,0" />
+
+                            <Button Content="Katmana uygula" Style="{DynamicResource PrimaryButtonStyle}" Margin="0,18,0,0"
+                                    Command="{Binding ApplyCommand}" HorizontalAlignment="Stretch" />
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Content="Özelleştir" Style="{DynamicResource SecondaryButtonStyle}"
+                                        Command="{Binding CustomizeCommand}" Margin="0,0,4,0" />
+                                <Button Grid.Column="1" Content="{Binding FavoriteButtonText}" Style="{DynamicResource SecondaryButtonStyle}"
+                                        Command="{Binding ToggleFavoriteCommand}" CommandParameter="{Binding SelectedPreset}" Margin="4,0,0,0" />
+                            </Grid>
+                            <Button Content="Paylaşım kodu oluştur" Style="{DynamicResource SecondaryButtonStyle}" Margin="0,8,0,0"
+                                    Command="{Binding ShareCommand}" />
+                            <Button Content="Özel hazır ayarı sil" Style="{DynamicResource SecondaryButtonStyle}" Margin="0,8,0,0"
+                                    Command="{Binding DeleteCommand}" Foreground="{DynamicResource DangerTextBrush}"
+                                    Visibility="{Binding SelectedPreset.CanDelete, Converter={StaticResource BoolToVisibility}}" />
+
+                            <Border Style="{DynamicResource DividerStyle}" />
+                            <Grid Margin="0,0,0,7">
+                                <TextBlock Text="Kaynak" Style="{DynamicResource CaptionStyle}" />
+                                <TextBlock Text="{Binding SelectedPreset.KindLabel}" Style="{DynamicResource CaptionStyle}"
+                                           HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <TextBlock Text="Kategori" Style="{DynamicResource CaptionStyle}" />
+                                <TextBlock Text="{Binding SelectedPreset.Category}" Style="{DynamicResource CaptionStyle}"
+                                           HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </Grid>
+                            <Grid>
+                                <TextBlock Text="Renk" Style="{DynamicResource CaptionStyle}" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Ellipse Width="10" Height="10" Fill="{Binding SelectedPreset.ColorHex, Converter={StaticResource HexToBrush}}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding SelectedPreset.ColorHex}" Style="{DynamicResource CaptionStyle}" Margin="6,0,0,0" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="{Binding StatusMessage}" Style="{DynamicResource CaptionStyle}" Margin="0,14,0,0"
+                                       Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap"
+                                       Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibility}}" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel VerticalAlignment="Center" Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}">
+                        <TextBlock Text="&#xE8F1;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="34"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="Bir nişangah seç" Style="{DynamicResource SectionTitleStyle}" HorizontalAlignment="Center" Margin="0,12,0,0" />
+                        <TextBlock Text="Buradan önizle ve uygula." Style="{DynamicResource CaptionStyle}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
