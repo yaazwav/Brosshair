@@ -4,6 +4,28 @@ Windows için şık bir nişangah (crosshair) stüdyosu ve tıklamaları geçire
 
 Brosshair, oyunların üzerinde görünen şeffaf bir katman çizer; bu katman her zaman üstte kalır, fare tıklamalarını oyuna geçirir ve odağı asla çalmaz. Hazır ayarlar, canlı önizleme ve ince ayar kontrolleriyle nişangahını dakikalar içinde kendine göre şekillendirebilirsin.
 
+## İndirme ve kurulum
+
+Hazır Windows sürümü için [Releases](https://github.com/yaazwav/Brosshair/releases) sayfasını kullan.
+
+1. `Brosshair-Windows-x64.zip` dosyasını indir.
+2. ZIP'i kalıcı bir klasöre çıkar (ör. `%LOCALAPPDATA%\Brosshair`).
+3. `Brosshair.exe` dosyasını çalıştır.
+
+**Windows 10/11 x64** dışında bir şey kurmak gerekmez: paket kendi kendine yeterlidir (self-contained), .NET SDK veya çalışma zamanı gerektirmez.
+
+İndirdiğin dosyanın bütünlüğünü doğrulamak istersen:
+
+```powershell
+Get-FileHash .\Brosshair-Windows-x64.zip -Algorithm SHA256
+```
+
+Çıkan özeti Releases notlarındaki ya da yanındaki `.sha256` dosyasındaki değerle karşılaştır.
+
+> İlk çalıştırmada Windows SmartScreen "Bilinmeyen yayıncı" uyarısı gösterebilir; sürüm kod imzalı olmadığı için bu beklenir. "Daha fazla bilgi" → "Yine de çalıştır" ile devam edebilirsin.
+
+Kaldırmak için çıkardığın klasörü silmen yeterli; ayarların `%APPDATA%\Brosshair` altında kalır.
+
 ## Özellikler
 
 - Tıklamaları geçiren, her zaman üstte kalan ve odağı çalmayan katman
