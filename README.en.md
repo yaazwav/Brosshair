@@ -20,8 +20,8 @@ Windows 10/11 x64. No account, cloud or telemetry.</p>
 <p align="center">
   <a href="https://github.com/yaazwav/Brosshair/actions/workflows/ci.yml"><img src="https://github.com/yaazwav/Brosshair/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/yaazwav/Brosshair/releases"><img src="https://img.shields.io/github/v/release/yaazwav/Brosshair?label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4" alt="Windows 10/11 x64">
-  <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
+  <a href="#system-requirements"><img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4" alt="Windows 10/11 x64"></a>
+  <a href="https://dotnet.microsoft.com/download/dotnet/10.0"><img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DA639" alt="MIT license"></a>
 </p>
 
