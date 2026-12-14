@@ -50,6 +50,8 @@ Both options contain the same application; only the installation method differs.
 | **[Brosshair Setup.exe](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Setup.exe)** | **Easy installation.** Creates shortcuts, adds Brosshair to Windows "Installed apps" and can be removed from there or with its own uninstaller. No administrator rights required. |
 | **[Portable ZIP](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Windows-x64.zip)** | **No-install use.** Extract the ZIP into a folder and run `Brosshair.exe`. Deleting the folder removes it. |
 
+> **Security notice:** On VirusTotal, 66 of 67 engines reported no detection; the only flag is Trapmine's machine-learning `Malicious.moderate.ml.score`, which we assess as a **likely false positive** based on the available evidence. The file is not digitally signed, so Windows SmartScreen may warn you. Verify the SHA-256 of the downloaded file against the accompanying `.sha256` file. Details: [docs/release/WEBSITE-SECURITY-NOTICE.md](docs/release/WEBSITE-SECURITY-NOTICE.md).
+
 A `.sha256` checksum accompanies each file. To verify:
 
 ```powershell

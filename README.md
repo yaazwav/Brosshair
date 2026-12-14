@@ -50,6 +50,8 @@ Brosshair iki parçadan oluşur: oyunların üzerinde çizilen **şeffaf katman*
 | **[Brosshair Setup.exe](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Setup.exe)** | **Kolay kurulum.** Kısayolları oluşturur, Windows "Yüklü uygulamalar" listesine ekler ve oradan veya kendi kaldırma aracıyla temizlenebilir. Yönetici izni istemez. |
 | **[Portable ZIP](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Windows-x64.zip)** | **Kurulum gerektirmeyen kullanım.** ZIP'i bir klasöre çıkarıp `Brosshair.exe` çalıştır. Kaldırmak için klasörü silmen yeterli. |
 
+> **Güvenlik bilgilendirmesi:** VirusTotal'de 67 motorun 66'sı tespit yapmadı; tek uyarı Trapmine'ın makine öğrenmesi tabanlı `Malicious.moderate.ml.score` değerlendirmesidir ve mevcut kanıtlara göre bunu **muhtemel yanlış pozitif** olarak değerlendiriyoruz. Dosya dijital olarak imzasız olduğu için Windows SmartScreen uyarısı görülebilir. İndirdiğin dosyanın SHA-256 değerini yanındaki `.sha256` dosyasıyla doğrula. Ayrıntı: [docs/release/WEBSITE-SECURITY-NOTICE.md](docs/release/WEBSITE-SECURITY-NOTICE.md).
+
 Her iki dosya için de yanında `.sha256` bütünlük dosyası bulunur. Doğrulamak için:
 
 ```powershell
