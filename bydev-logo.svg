@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="BY DEV logo">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#1a1a21"/>
+      <stop offset="55%" stop-color="#101014"/>
+      <stop offset="100%" stop-color="#08080b"/>
+    </radialGradient>
+    <linearGradient id="byFill" x1="0%" y1="10%" x2="100%" y2="95%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="48%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#e0459f"/>
+    </linearGradient>
+    <linearGradient id="devFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d9d9e0"/>
+    </linearGradient>
+    <filter id="depth" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+
+  <!-- soft ambient light behind the wordmark -->
+  <ellipse cx="540" cy="520" rx="330" ry="260" fill="#a855f7" opacity="0.10" filter="url(#glow)"/>
+
+  <!-- BY -->
+  <text x="544" y="585" text-anchor="middle"
+        font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif"
+        font-weight="800" font-size="370" letter-spacing="8"
+        fill="url(#byFill)" filter="url(#depth)">BY</text>
+
+  <!-- highlight sheen on BY -->
+  <text x="544" y="585" text-anchor="middle"
+        font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif"
+        font-weight="800" font-size="370" letter-spacing="8"
+        fill="#ffffff" opacity="0.10">BY</text>
+
+  <!-- DEV -->
+  <text x="561" y="742" text-anchor="middle"
+        font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif"
+        font-weight="600" font-size="118" letter-spacing="42"
+        fill="url(#devFill)" filter="url(#depth)">DEV</text>
+</svg>

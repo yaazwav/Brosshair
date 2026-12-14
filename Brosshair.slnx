@@ -8,5 +8,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/Brosshair.App.Tests/Brosshair.App.Tests.csproj" />
     <Project Path="tests/Brosshair.Core.Tests/Brosshair.Core.Tests.csproj" />
+    <Project Path="tests/Brosshair.Installer.Tests/Brosshair.Installer.Tests.csproj" />
   </Folder>
 </Solution>

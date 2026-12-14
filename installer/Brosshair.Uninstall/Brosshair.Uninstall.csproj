@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>1.1.0</Version>
+    <Company>Brosshair</Company>
+    <Product>Brosshair</Product>
+    <Description>Brosshair kaldırma aracı.</Description>
+    <Copyright>Copyright (c) 2026 Brosshair contributors</Copyright>
+    <AssemblyName>Brosshair-Uninstall</AssemblyName>
+    <RootNamespace>Brosshair.Installer</RootNamespace>
+    <StartupObject>Brosshair.Installer.Program</StartupObject>
+    <ApplicationIcon>..\..\src\Brosshair.App\Assets\brosshair.ico</ApplicationIcon>
+    <ApplicationManifest>..\Shared\app.manifest</ApplicationManifest>
+    <DefineConstants>$(DefineConstants);UNINSTALLER</DefineConstants>
+    <LegacyPayloadList Condition="'$(LegacyPayloadList)' == ''"></LegacyPayloadList>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <Page Include="..\Shared\InstallerWindow.xaml" Link="InstallerWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" />
+    <Page Include="..\Shared\InstallerTheme.xaml" Link="InstallerTheme.xaml" Generator="MSBuild:Compile" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(LegacyPayloadList)" LogicalName="Brosshair.LegacyPayload.txt" Condition="Exists('$(LegacyPayloadList)')" />
+  </ItemGroup>
+
+</Project>

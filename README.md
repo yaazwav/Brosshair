@@ -47,8 +47,8 @@ Brosshair iki parçadan oluşur: oyunların üzerinde çizilen **şeffaf katman*
 
 | Seçenek | Ne zaman kullanmalısın? |
 |---|---|
-| **[Brosshair Setup.exe](https://github.com/yaazwav/Brosshair/releases/download/v1.0.0/Brosshair-Setup.exe)** | **Kolay kurulum.** Kısayolları oluşturur, Windows "Yüklü uygulamalar" listesine ekler ve oradan veya kendi kaldırma aracıyla temizlenebilir. Yönetici izni istemez. |
-| **[Portable ZIP](https://github.com/yaazwav/Brosshair/releases/download/v1.0.0/Brosshair-Windows-x64.zip)** | **Kurulum gerektirmeyen kullanım.** ZIP'i bir klasöre çıkarıp `Brosshair.exe` çalıştır. Kaldırmak için klasörü silmen yeterli. |
+| **[Brosshair Setup.exe](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Setup.exe)** | **Kolay kurulum.** Kısayolları oluşturur, Windows "Yüklü uygulamalar" listesine ekler ve oradan veya kendi kaldırma aracıyla temizlenebilir. Yönetici izni istemez. |
+| **[Portable ZIP](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Windows-x64.zip)** | **Kurulum gerektirmeyen kullanım.** ZIP'i bir klasöre çıkarıp `Brosshair.exe` çalıştır. Kaldırmak için klasörü silmen yeterli. |
 
 Her iki dosya için de yanında `.sha256` bütünlük dosyası bulunur. Doğrulamak için:
 
@@ -56,7 +56,13 @@ Her iki dosya için de yanında `.sha256` bütünlük dosyası bulunur. Doğrula
 Get-FileHash .\Brosshair-Setup.exe -Algorithm SHA256
 ```
 
-Windows SmartScreen, dosya kod imzalı olmadığı için ilk çalıştırmada "Bilinmeyen yayıncı" uyarısı gösterebilir; "Daha fazla bilgi" → "Yine de çalıştır" ile devam edebilirsin.
+Setup, herhangi bir şeyi çalıştırmadan önce gömülü kurulum paketini ve kaldırma aracını SHA-256 ile doğrular; dosya değiştirilmişse kurulum güvenlik hatasıyla durur.
+
+Windows SmartScreen, ikililer henüz kod imzalı olmadığı için ilk çalıştırmada "Bilinmeyen yayıncı" uyarısı gösterebilir; "Daha fazla bilgi" → "Yine de çalıştır" ile devam edebilirsin. İmzalama seçenekleri ve süreç [`installer/SIGNING.md`](installer/SIGNING.md) dosyasında.
+
+## Kod imzalama politikası
+
+Brosshair ikilileri şu an imzasızdır. Uygunluk onayı sonrası ücretsiz kod imzalama için [SignPath Foundation](https://signpath.org/)'a başvurulması planlanmaktadır; başvuru henüz gönderilmedi. Politika ve durum: [docs/release/CODE-SIGNING-POLICY.md](docs/release/CODE-SIGNING-POLICY.md).
 
 ## Hızlı başlangıç
 

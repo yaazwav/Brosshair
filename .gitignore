@@ -3,6 +3,8 @@ bin/
 obj/
 [Dd]ebug/
 [Rr]elease/
+# Release preparation documents are source, not build output.
+!docs/release/
 x64/
 x86/
 [Ww][Ii][Nn]32/
@@ -55,3 +57,6 @@ releases/
 *.appxbundle
 *.cer
 *.pfx
+
+# Marketing media and working files (published via Instagram, not part of the app repo)
+marketing/

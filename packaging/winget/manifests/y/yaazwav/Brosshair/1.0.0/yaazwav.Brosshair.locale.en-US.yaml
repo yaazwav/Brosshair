@@ -1,0 +1,20 @@
+PackageIdentifier: yaazwav.Brosshair
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: yaazwav
+PublisherUrl: https://github.com/yaazwav
+PublisherSupportUrl: https://github.com/yaazwav/Brosshair/issues
+PackageName: Brosshair
+PackageUrl: https://github.com/yaazwav/Brosshair
+License: MIT
+LicenseUrl: https://github.com/yaazwav/Brosshair/blob/main/LICENSE
+ShortDescription: Crosshair studio and click-through desktop overlay for Windows.
+Description: Brosshair is a crosshair editor and always-on-top, click-through desktop overlay for Windows. It ships with presets, share codes, global hotkeys and a system tray menu, and needs no account, cloud or telemetry.
+Tags:
+  - crosshair
+  - overlay
+  - gaming
+  - fps
+ReleaseNotesUrl: https://github.com/yaazwav/Brosshair/releases
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

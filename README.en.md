@@ -47,8 +47,8 @@ Both options contain the same application; only the installation method differs.
 
 | Option | When to use it |
 |---|---|
-| **[Brosshair Setup.exe](https://github.com/yaazwav/Brosshair/releases/download/v1.0.0/Brosshair-Setup.exe)** | **Easy installation.** Creates shortcuts, adds Brosshair to Windows "Installed apps" and can be removed from there or with its own uninstaller. No administrator rights required. |
-| **[Portable ZIP](https://github.com/yaazwav/Brosshair/releases/download/v1.0.0/Brosshair-Windows-x64.zip)** | **No-install use.** Extract the ZIP into a folder and run `Brosshair.exe`. Deleting the folder removes it. |
+| **[Brosshair Setup.exe](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Setup.exe)** | **Easy installation.** Creates shortcuts, adds Brosshair to Windows "Installed apps" and can be removed from there or with its own uninstaller. No administrator rights required. |
+| **[Portable ZIP](https://github.com/yaazwav/Brosshair/releases/download/v1.1.0/Brosshair-Windows-x64.zip)** | **No-install use.** Extract the ZIP into a folder and run `Brosshair.exe`. Deleting the folder removes it. |
 
 A `.sha256` checksum accompanies each file. To verify:
 
@@ -56,7 +56,13 @@ A `.sha256` checksum accompanies each file. To verify:
 Get-FileHash .\Brosshair-Setup.exe -Algorithm SHA256
 ```
 
-Because the build is unsigned, Windows SmartScreen may show an "Unknown publisher" warning on first launch; choose "More info" → "Run anyway" to continue.
+Before running anything, the Setup also verifies its embedded payload and uninstaller with SHA-256; a modified file stops the installation with a security error.
+
+Because the binaries are not code-signed yet, Windows SmartScreen may show an "Unknown publisher" warning on first launch; choose "More info" → "Run anyway" to continue. Signing options and the process are documented in [`installer/SIGNING.md`](installer/SIGNING.md).
+
+## Code signing policy
+
+Brosshair binaries are currently unsigned. An application to the [SignPath Foundation](https://signpath.org/) for free open-source code signing is planned once eligibility is confirmed; it has not been submitted yet. Policy and status: [docs/release/CODE-SIGNING-POLICY.md](docs/release/CODE-SIGNING-POLICY.md).
 
 ## Quick start
 
